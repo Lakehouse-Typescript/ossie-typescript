@@ -1,0 +1,4 @@
+{
+  "dimensions": [{ "field": "customers.region", "alias": "region" }],
+  "metrics": [{ "metric": "orders.order_count", "alias": "orders" }, "net"]
+}

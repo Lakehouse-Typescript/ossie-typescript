@@ -1,0 +1,61 @@
+version: 0.3.0.dev0
+name: shop
+description: Sales and refunds by customer region
+datasets:
+  - name: customers
+    source: customers
+    primary_key: [id]
+    fields:
+      - name: id
+        expression: { sql: customer_id }
+        datatype: Integer
+      - name: region
+        expression: { sql: UPPER(region) }
+        datatype: String
+  - name: orders
+    source: orders
+    primary_key: [id]
+    fields:
+      - name: id
+        expression: { sql: order_id }
+      - name: customer
+        expression: { sql: customer_id }
+      - name: amount
+        expression: { sql: "units * unit_price" }
+        datatype: Decimal
+    metrics:
+      - name: revenue
+        display_name: Gross revenue
+        expression: { sql: SUM(amount) }
+        datatype: Decimal
+      - name: order_count
+        expression: { sql: "COUNT(*)" }
+        datatype: Integer
+  - name: refunds
+    source: refunds
+    fields:
+      - name: customer
+        expression: { sql: customer_id }
+      - name: amount
+        expression: { sql: amount }
+        datatype: Decimal
+    metrics:
+      - name: refunded
+        expression: { sql: SUM(amount) }
+        datatype: Decimal
+relationships:
+  - name: order_customer
+    from: orders
+    to: customers
+    from_columns: [customer]
+    to_columns: [id]
+  - name: refund_customer
+    from: refunds
+    to: customers
+    from_columns: [customer]
+    to_columns: [id]
+metrics:
+  - name: net
+    description: Gross revenue less refunds, including regions with only refunds
+    expression:
+      sql: COALESCE(AGG(orders.revenue), 0) - COALESCE(AGG(refunds.refunded), 0)
