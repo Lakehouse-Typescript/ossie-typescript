@@ -2,7 +2,7 @@
 
 Define business metrics in Apache Ossie YAML or JSON and turn them into SQL. The library validates relationships and aggregates each measure at its original grain before combining results.
 
-Node.js 22.15+ · [Features](FEATURES.md) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
+Node.js 22.15+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/ossie-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
 
 ## Quick start
 
