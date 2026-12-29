@@ -119,7 +119,29 @@ The relational compiler covers the SELECT forms above, explicit joins, subquerie
 
 `parseExpression` supports window specifications and `compileExpression` emits window SQL. Wide model metrics currently use ordinary grouped aggregates. Date conversion accepts ISO strings and literal formats using the draft's portable tokens, such as `TO_DATE('31/12/2026', 'DD/MM/YYYY')`. Format names follow DuckDB's locale. Vendor expressions remain available for dialect-specific callers.
 
-`executeQuery` takes an async function from SQL to rows in column order. `duckdbExecutor` implements this interface. For direct SQL, `runSql` returns column names and rows as arrays. The adapter keeps integers in the JavaScript safe range and checks that decimal values survive a round trip through JSON numbers. Cast an exact high-precision result to `VARCHAR` to return it as text.
+### Numeric results
+
+`executeQuery` takes an async function from SQL to rows in column order. `duckdbExecutor` implements this interface. For direct SQL, `runSql` returns column names and rows as arrays.
+
+The default `numericMode: 'safe'` returns JSON numbers. Integers must fit the JavaScript safe range and decimal values must survive a round trip through JSON numbers. For exact account IDs and currency totals, pass `numericMode: 'exact'` to either entry point.
+
+```ts
+const exact = { numericMode: 'exact' } as const
+const sales = await executeQuery(model, query, duckdbExecutor(connection, exact))
+// The EAST row is { region: 'EAST', orders: '2', net: '65.00' }.
+
+const receipt = await runSql(connection,
+  'SELECT 9007199254740993::BIGINT AS id, 1234567890123456789.1234::DECIMAL(23,4) AS total',
+  exact,
+)
+console.log(receipt.rows) // [['9007199254740993', '1234567890123456789.1234']]
+```
+
+Exact mode returns top-level `DECIMAL`, `BIGINT`, `HUGEINT`, their unsigned integer counterparts and `BIGNUM` columns as strings. This keeps the declared decimal scale and one representation per column, including small counts. Smaller integers and finite floating-point values stay numeric. SQL nulls stay `null`. Nested values follow the driver's JSON representation.
+
+Both `@duckdb/node-api` and `duckdb-typescript` supply the required `columnTypes()` metadata and decimal text by default. With `duckdb-typescript`, keep `decimals: 'string'` so the adapter can check precision.
+
+### Query errors
 
 | Error code | How to proceed |
 | --- | --- |
@@ -129,4 +151,4 @@ The relational compiler covers the SELECT forms above, explicit joins, subquerie
 | `E_NO_ANCHOR`, `E_AMBIGUOUS_PATH` | Supply one starting dataset and one path to each target, or use an explicit relational join. |
 | `E_MEASURE` | Use `AGG` in a grouped expression and project bare measures only through intermediate relations. |
 | `E_UNSUPPORTED_QUERY` | Inspect the error message for the required source binding, expression, or SQL form. |
-| `E_RESULT_RANGE` | Return an exact string or choose a representable numeric range. |
+| `E_RESULT_RANGE` | Use `numericMode: 'exact'` for wide integers and decimals. Choose finite values for floating-point results. |

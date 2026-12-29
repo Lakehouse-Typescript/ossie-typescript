@@ -1,19 +1,19 @@
-# Ossie TypeScript — Semantic models and DuckDB SQL generation
+# Ossie TypeScript
 
-Define business metrics in Apache Ossie YAML or JSON and turn them into SQL. The library validates relationships and aggregates each measure at its original grain before combining results.
+Define a metric such as net sales in Apache Ossie YAML or JSON and generate DuckDB SQL. Ossie checks how datasets relate, then totals orders and refunds separately so each transaction counts once.
 
 Node.js 22.15+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/ossie-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
 
 ## Quick start
 
-From this checkout, install the dependencies and run the sales example.
+Calculate net sales by region with the [sales example](examples/sales.mjs). Start in the repository root.
 
 ```sh
 npm ci
 npm run example
 ```
 
-[The sales model](examples/sales.ossie.yaml) defines revenue on orders and refunds on a separate dataset. [The query](examples/query.json) asks for net sales and order count by region. [The example](examples/sales.mjs) creates an in-memory database from [sample transactions](examples/data.sql) and prints these rows.
+The [sales model](examples/sales.ossie.yaml) keeps orders and refunds in separate datasets. The [query](examples/query.json) groups the [sample transactions](examples/data.sql) by region in an in-memory database.
 
 | Region | Orders | Net sales |
 | --- | ---: | ---: |
@@ -21,15 +21,17 @@ npm run example
 | NORTH | 0 | -7 |
 | WEST | 1 | 30 |
 
-East has two $40 orders and refunds of $5 and $10. Each order and refund contributes once. North appears because a customer there received a $7 refund.
+East has two $40 orders. Subtracting refunds of $5 and $10 leaves $65 in net sales. North appears because a customer received a $7 refund, even though the region had zero orders.
 
-To see how the totals are built, inspect the plan for the same query.
+## Inspect the query plan
+
+Use `explain` to see where those totals come from.
 
 ```sh
 node dist/cli.js explain examples/sales.ossie.yaml examples/query.json
 ```
 
-Look for two entries in `branches`. One aggregates orders and the other aggregates refunds. Both group by customer region before the query combines their totals.
+The plan has two entries in `branches`, one for orders and one for refunds. Each groups by customer region before Ossie combines the results.
 
 ## Use your own model
 

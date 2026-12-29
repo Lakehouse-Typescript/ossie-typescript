@@ -21,7 +21,9 @@ import {
 import { duckdbExecutor, runSql } from './duckdb.js';
 import pkg from '../package.json' with { type: 'json' };
 
-const help = `ossie — Work with semantic models
+const help = `Usage: ossie <command> [options]
+
+Work with semantic models.
 
   ossie validate FILE... [--json] [--ontology FILE --model FILE]
   ossie format FILE [--json]
@@ -32,6 +34,12 @@ const help = `ossie — Work with semantic models
   ossie query MODEL QUERY --database FILE
   ossie expand MODEL SELECT
   ossie run MODEL SELECT --database FILE
+
+  -h, --help     Show this help
+  -v, --version  Print the package version
+
+Example:
+  ossie validate ./model.yaml --json
 
 Use - to read one input from stdin. QUERY is a JSON or YAML query file.
 SELECT is a trusted SQL file. Add --allow-query-sources for trusted SELECT sources.
@@ -180,8 +188,13 @@ async function main() {
   }
 }
 main().catch((e: unknown) => {
-  console.error(
-    e instanceof OssieError ? e.code + ' ' + e.message : e instanceof Error ? e.message : String(e),
-  );
+  if (e instanceof Error && 'code' in e && e.code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION') {
+    const message = e.message.split('. To specify a positional argument')[0];
+    console.error(`ossie: ${message}\nRun ossie --help for usage.`);
+  } else {
+    console.error(
+      e instanceof OssieError ? e.code + ' ' + e.message : e instanceof Error ? e.message : String(e),
+    );
+  }
   process.exitCode = e instanceof OssieError && e.code === 'E_USAGE' ? 2 : 1;
 });

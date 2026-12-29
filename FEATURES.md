@@ -10,7 +10,7 @@
 | Model graph | `RelationshipGraph` | Directed paths, composite keys, reversed one-to-many links, ambiguity detection |
 | Wide queries | `compileQuery`, `executeQuery` | Dimension-only, metric-only and grouped results, one filter, independent aggregation, SQL or JSON names |
 | Relational queries | `compileRelational`, `compileRelation` | Explicit joins, grouped `AGG`, named `METRIC` projections, reusable measure sources, subqueries and CTEs |
-| Execution | `ossie-typescript/duckdb` | DuckDB result conversion, column order, safe numbers and driver cleanup |
+| Execution | `ossie-typescript/duckdb` | DuckDB result conversion, column order, safe numbers, exact ID and decimal strings, and driver cleanup |
 | Ontologies | `parseOntology`, `OntologyIndex`, `parseMapping` | Inheritance, relationship lookup, identifier schemes, QName expansion and nested mapping checks |
 | Catalog | `ossie-typescript/rest` | Eight beta REST operations, Fetch client, in-memory handler, pagination, ETags, optimistic concurrency and access callback |
 
