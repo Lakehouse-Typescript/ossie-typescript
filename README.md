@@ -2,7 +2,7 @@
 
 Define a metric such as net sales in Apache Ossie YAML or JSON and generate DuckDB SQL. Ossie checks how datasets relate, then totals orders and refunds separately so each transaction counts once.
 
-Node.js 22.15+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/ossie-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
+Node.js 22.15+ · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/ossie-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
 
 ## Quick start
 
@@ -36,5 +36,11 @@ The plan has two entries in `branches`, one for orders and one for refunds. Each
 ## Use your own model
 
 [Parse a model and generate SQL](docs/examples.md#use-the-library) in Node.js or a bundled browser. Add `@duckdb/node-api` to execute a query locally. The [CLI](docs/examples.md#use-the-cli) can validate models and explain query plans.
+
+## Command line
+
+After `npm run build`, use `node dist/cli.js --help` for options or `node dist/cli.js --version` to check the version. The installed command is `ossie`.
+
+Run `node dist/cli.js validate examples/sales.ossie.yaml --json` to check the model before querying it. In the [governed metrics example](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs/blob/main/docs/guides/independent-packages.md#check-governed-metrics), the analyst sees one region with a total of 1,200 cents.
 
 [Query guide](docs/queries.md) · [Interchange formats](docs/interchange.md) · [Draft compatibility](docs/examples.md#compatibility) · [Verification](docs/verification.md)
