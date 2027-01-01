@@ -164,7 +164,7 @@ export interface DocumentReference {
   iri?: string;
 }
 export type ReferentMapping = { relationship: string } & MappingValue;
-type MappingValue =
+export type MappingValue =
   | { expression: string; referent_mappings?: ReferentMapping[] }
   | { expression?: string; referent_mappings: ReferentMapping[] };
 export type ObjectMapping = { concept?: string } & MappingValue;

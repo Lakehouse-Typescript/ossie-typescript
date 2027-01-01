@@ -2,7 +2,7 @@
 
 Define a metric such as net sales in Apache Ossie YAML or JSON and generate DuckDB SQL. Ossie checks how datasets relate, then totals orders and refunds separately so each transaction counts once.
 
-Node.js 22.15+ · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/ossie-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
+Node.js 22.15+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/ossie-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
 
 ## Quick start
 
@@ -44,3 +44,15 @@ After `npm run build`, use `node dist/cli.js --help` for options or `node dist/c
 Run `node dist/cli.js validate examples/sales.ossie.yaml --json` to check the model before querying it. In the [governed metrics example](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs/blob/main/docs/guides/independent-packages.md#check-governed-metrics), the analyst sees one region with a total of 1,200 cents.
 
 [Query guide](docs/queries.md) · [Interchange formats](docs/interchange.md) · [Draft compatibility](docs/examples.md#compatibility) · [Verification](docs/verification.md)
+
+## Install from source
+
+From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `ossie` CLI.
+
+```sh
+npm install
+app=$(mktemp -d)
+npm pack --silent --pack-destination "$app"
+npm --prefix "$app" install "$app"/*.tgz
+"$app/node_modules/.bin/ossie" --version
+```

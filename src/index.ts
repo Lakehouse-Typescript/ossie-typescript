@@ -41,7 +41,7 @@ export {
   type WindowSpec,
 } from './expression.js';
 export { compileExpression, type SqlOptions } from './sql.js';
-export type { CompiledRelation } from './measures.js';
+export type { CompiledRelation, Measure } from './measures.js';
 export { compileRelational, compileRelation } from './relational.js';
 export {
   compileQuery,
