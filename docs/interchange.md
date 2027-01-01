@@ -86,6 +86,6 @@ for await (const summary of catalog.models({ pageSize: 25 })) {
 
 With the default Fetch implementation, set the catalog's HTTP base URL. Supply a bearer token through `token` as a string or async provider. A client can also receive an AbortSignal. `listModels` returns a single page. `models` advances page tokens automatically.
 
-A catalog name uses ASCII letters, digits, underscores and hyphens. A conditional GET or HEAD returns `null` on HTTP 304. Send the last entity version to `replaceModel` and `deleteModel`. HTTP 409 indicates a conflict and 428 indicates a required version. `CatalogError` exposes the HTTP status and problem details.
+A catalog name uses ASCII letters, digits, underscores and hyphens. A conditional GET or HEAD returns `null` on HTTP 304. Send the last entity version to `replaceModel` and `deleteModel`. HTTP 409 indicates a conflict and 428 indicates a required version. `CatalogError` exposes the HTTP status and details from the response.
 
 A handler stores models in memory. Create one instance for the lifetime of the catalog. By default it allows local access, uses the root path, and caps each body at 4 MiB. For a network service, provide an `authorize(request)` callback returning `true`, `401`, or `403`, and configure persistence and transport at the host. Set `basePath` and `maxBodyBytes` to match the host.
