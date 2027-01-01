@@ -1,5 +1,7 @@
 # Verification
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md)
+
 The compatibility target is [Apache Ossie revision f04ba81](https://github.com/apache/ossie/tree/f04ba81e3ba6ada74d7f19208af8709bedb10252), including the 0.3.0.dev0 draft. Legacy inputs come from [osi-0.1.1-rc1](https://github.com/apache/ossie/tree/osi-0.1.1-rc1) at commit `faf581054dcf7964d5fe0ceae7d6f415c8ce32a5`. The bundled schemas retain the upstream definitions. See [NOTICE](../NOTICE) for attribution.
 
 ## Local checks

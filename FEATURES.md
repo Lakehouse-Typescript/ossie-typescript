@@ -1,5 +1,7 @@
 # Feature guide
 
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line)
+
 | Area | Public entry points | Behavior |
 | --- | --- | --- |
 | Documents | `parseDocument`, `parseModel`, `serializeDocument` | YAML 1.2 and JSON, single draft models, legacy bundles, ontology and mapping documents |

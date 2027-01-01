@@ -1,5 +1,9 @@
 # Documents and catalog
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md)
+
+[Read and validate](#read-and-validate) · [Write and migrate](#write-and-migrate) · [Ontology and mappings](#ontology-and-mappings) · [REST catalog](#rest-catalog)
+
 ## Read and validate
 
 `parseDocument(text)` detects the document family. For a known family, use `parseModel`, `parseLegacy`, `parseOntology`, or `parseMapping`. Pass `{ format: 'json' }` to `parseDocument` for strict JSON input. The format layer checks duplicate keys, finite numbers, safe integers, string keys, alias expansion and nesting. Serialization preserves values and model order. A new serialization uses fresh formatting and omits comments.

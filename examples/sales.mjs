@@ -1,3 +1,5 @@
+// Run `npm run demo` from the repository root.
+
 import { readFileSync } from 'node:fs';
 import { DuckDBInstance } from '@duckdb/node-api';
 import { parseModel, executeQuery } from 'ossie-typescript';

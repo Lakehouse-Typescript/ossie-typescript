@@ -1,6 +1,8 @@
 # Ossie models, queries and CLI
 
-[Quick start](../README.md) · [Use the library](#use-the-library) · [Use the CLI](#use-the-cli) · [Compatibility](#compatibility)
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md)
+
+[Use the library](#use-the-library) · [Use the CLI](#use-the-cli) · [Compatibility](#compatibility)
 
 ## Use the library
 

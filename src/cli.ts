@@ -36,7 +36,7 @@ Work with semantic models.
   ossie run MODEL SELECT --database FILE
 
   -h, --help     Show this help
-  -v, --version  Print the package version
+  -v, --version  Print the installed version
 
 Example:
   ossie validate ./model.yaml --json

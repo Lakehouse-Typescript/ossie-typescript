@@ -10,7 +10,7 @@ Calculate net sales by region with the [sales example](examples/sales.mjs). Star
 
 ```sh
 npm ci
-npm run example
+npm run demo
 ```
 
 The [sales model](examples/sales.ossie.yaml) keeps orders and refunds in separate datasets. The [query](examples/query.json) groups the [sample transactions](examples/data.sql) by region in an in-memory database.
@@ -47,7 +47,18 @@ Run `node dist/cli.js validate examples/sales.ossie.yaml --json` to check the mo
 
 ## Install from source
 
-From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `ossie` CLI.
+### Run the local CLI
+
+After `npm install` and `npm run build` in the repository root, use these commands to see the options and version for `ossie`.
+
+```sh
+npm run --silent cli -- --help
+npm run --silent cli -- --version
+```
+
+### Test the npm archive
+
+Pack the checkout and install the archive in a temporary project. The final command prints the version of `ossie` from that project.
 
 ```sh
 npm install

@@ -1,5 +1,7 @@
 # Querying a semantic model
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md)
+
 Use a **wide query** when the model defines the paths between metrics and dimensions. Choose a **relational query** when the caller supplies the joins, grouping, and ordering. Both interfaces compile to DuckDB SQL and work with the same [sales model](../examples/sales.ossie.yaml) and [sample data](../examples/data.sql).
 
 ## Wide queries
